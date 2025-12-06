@@ -6,9 +6,10 @@ import './FoodCard.css';
      image: string;
      price: number;
      addFood: React.MouseEventHandler;
+     addCard: React.MouseEventHandler
  }
 
-const FoodCard:React.FC<Props> = ({name,image,price,addFood}) => {
+const FoodCard:React.FC<Props> = ({name,image,price,addFood,addCard}) => {
 
     return (
         <div onClick={addFood} className="card mt-2 me-2 " >
@@ -18,7 +19,7 @@ const FoodCard:React.FC<Props> = ({name,image,price,addFood}) => {
                 </div>
                 <div className="col-md-8">
                     <div className="card-body">
-                        <h5 className="card-title">{name}</h5>
+                        <h5 onClick={addCard} className="card-title">{name}</h5>
                         <p className="card-text">Price: {price} KGS</p>
 
                     </div>
