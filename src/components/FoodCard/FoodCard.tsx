@@ -5,12 +5,13 @@ import './FoodCard.css';
      name: string;
      image: string;
      price: number;
+     addFood: React.MouseEventHandler;
  }
 
-const FoodCard:React.FC<Props> = ({name,image,price}) => {
+const FoodCard:React.FC<Props> = ({name,image,price,addFood}) => {
 
     return (
-        <div className="card mt-2 me-2 " >
+        <div onClick={addFood} className="card mt-2 me-2 " >
             <div className="row g-0 ">
                 <div className="col-md-4">
                     <img src={image} className="img-fluid rounded-start" alt={name}/>

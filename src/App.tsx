@@ -51,14 +51,41 @@ const App = () => {
     ]);
 
 
+
+    const addFoods = (id: string) => {
+        setFoods(foods.map(food => {
+            if(food.id === id){
+                return {
+                    ...food,
+                    count: food.count + 1,
+                }
+            }
+            return food;
+        }))
+    };
+
+    // const removeFood = (id:string) => {
+    //     setFoods(foods.filter(food => food.id !== id))}
+    //
+    // console.log(foods);
+
+
+
     return (
         <div className='d-flex'>
-            <div className='border border-black p-5 w-50'><h2>Order Details</h2></div>
+            <div className='border border-black p-5 w-50'><h2>Order Details</h2>
+
+            </div>
             <div className='border border-black p-5 w-50'><h3>Add items</h3>
                 <div className='d-flex flex-wrap'>
                 {foods.map(food => {
                     return (
-                        <FoodCard key={food.id} name={food.name} price={food.price} image={food.image}/>
+                        <FoodCard
+                            addFood={() => addFoods(food.id)}
+                            key={food.id}
+                            name={food.name}
+                            price={food.price}
+                            image={food.image}/>
                     )
                 })}
                 </div>
